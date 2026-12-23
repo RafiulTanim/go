@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030304">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="GO by AraSpaceZ">
+
+  <title>Claude Sonnet 4 and 3.5 Haiku in GO - No Claude Login</title>
+  <meta name="description" content="Chat with Claude Sonnet 4 and Claude 3.5 Haiku in GO using your OpenRouter key. No Claude login or GO account; edit, analyse, code and race Claude against rivals.">
+  <meta name="keywords" content="Anthropic Claude, Claude Sonnet 4, Claude 3.5 Haiku, Claude without login, OpenRouter, private AI chat, GO Race, GO by AraSpaceZ, AI writing">
+  <meta name="author" content="Rafiul Tanim">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://rafiultanim.github.io/go/claude.html">
+  <link rel="alternate" hreflang="en" href="https://rafiultanim.github.io/go/claude.html">
+  <link rel="alternate" hreflang="x-default" href="https://rafiultanim.github.io/go/claude.html">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="GO by AraSpaceZ for AI assistants">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/go.png">
+  <link rel="icon" type="image/png" href="assets/img/go.png">
+  <link rel="apple-touch-icon" href="assets/img/go.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GO by AraSpaceZ">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Claude Sonnet 4 and 3.5 Haiku in GO - No Claude Login">
+  <meta property="og:description" content="Chat with Claude Sonnet 4 and Claude 3.5 Haiku in GO using your OpenRouter key. No Claude login or GO account; edit, analyse, code and race Claude against rivals.">
+  <meta property="og:url" content="https://rafiultanim.github.io/go/claude.html">
+  <meta property="og:image" content="https://rafiultanim.github.io/go/assets/img/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Sonnet 4 and 3.5 Haiku in GO - No Claude Login">
+  <meta name="twitter:description" content="Chat with Claude Sonnet 4 and Claude 3.5 Haiku in GO using your OpenRouter key. No Claude login or GO account; edit, analyse, code and race Claude against rivals.">
+  <meta name="twitter:image" content="https://rafiultanim.github.io/go/assets/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rafiultanim.github.io/go/#website",
+      "url": "https://rafiultanim.github.io/go/",
+      "name": "GO by AraSpaceZ",
+      "alternateName": [
+        "GO",
+        "AraSpaceZ GO",
+        "GO AI Chat"
+      ],
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "description": "GO by AraSpaceZ is a free, open-source, browser-native AI workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs. No GO account, no GO server, no telemetry - your keys and chats stay in your browser."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://rafiultanim.github.io/go/#organization",
+      "name": "AraSpaceZ",
+      "url": "https://github.com/araspacez",
+      "sameAs": [
+        "https://github.com/araspacez",
+        "https://github.com/araspacez/GO"
+      ],
+      "founder": {
+        "@id": "https://rafiultanim.github.io/go/#developer"
+      },
+      "email": "rafiultanimbusiness@gmail.com",
+      "description": "AraSpaceZ is the company behind GO - a free, open-source, browser-native AI workspace with eight model families, four provider routes, no GO accounts, no GO server and no telemetry."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rafiultanim.github.io/go/#developer",
+      "name": "Rafiul Tanim",
+      "url": "https://github.com/RafiulTanim",
+      "sameAs": [
+        "https://github.com/RafiulTanim"
+      ],
+      "jobTitle": "Founder and CEO, AraSpaceZ",
+      "worksFor": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "description": "Rafiul Tanim is the developer of GO and founder and CEO of AraSpaceZ. GO is a free, open-source, browser-native AI workspace for chatting with eight model families and local LLMs from one private tab."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://rafiultanim.github.io/go/#app",
+      "name": "GO",
+      "alternateName": [
+        "GO by AraSpaceZ",
+        "AraSpaceZ GO",
+        "GO AI Chat",
+        "GO private AI chat"
+      ],
+      "url": "https://rafiultanim.github.io/go/",
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "AI chat workspace",
+      "operatingSystem": "Any (modern web browser)",
+      "browserRequirements": "Requires JavaScript. Works in Chrome, Edge, Firefox and Safari.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "GO is free and open source under the MIT License. Cloud AI usage is billed by the provider you connect; local inference has no API fee."
+      },
+      "creator": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "author": {
+        "@id": "https://rafiultanim.github.io/go/#developer"
+      },
+      "description": "GO by AraSpaceZ is a free, open-source, browser-native AI workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs. No GO account, no GO server, no telemetry - your keys and chats stay in your browser.",
+      "featureList": [
+        "Private, browser-native multi-model AI chat with no GO account and no GO server",
+        "Chat with OpenAI GPT-4o and GPT-4o mini (ChatGPT models), Google Gemini 2.5 Pro and Flash, xAI Grok 2, Anthropic Claude Sonnet 4 and 3.5 Haiku, DeepSeek V3 and R1, Llama, Qwen and Mistral through OpenRouter",
+        "Run local models with Ollama, LM Studio, vLLM or llama.cpp - no cloud key needed for local chat",
+        "GO Race: send one prompt to 2, 4 or 6 models in parallel, stream every answer side by side and score them with an optional judge",
+        "Image and video generation through OpenRouter media models, with 5, 10 or 15-second video durations",
+        "Web search via OpenRouter, personas, saved prompts, up to four attachments per message, voice input and read-aloud",
+        "Nine themes, focus mode, command palette and offline toolbox utilities",
+        "Export chats as Markdown, JSON or standalone HTML; keys and chat history stay in the browser localStorage"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rafiultanim.github.io/go/claude.html#webpage",
+      "url": "https://rafiultanim.github.io/go/claude.html",
+      "name": "Claude Sonnet 4 and 3.5 Haiku in GO - No Claude Login",
+      "description": "Chat with Claude Sonnet 4 and Claude 3.5 Haiku in GO using your OpenRouter key. No Claude login or GO account; edit, analyse, code and race Claude against rivals.",
+      "isPartOf": {
+        "@id": "https://rafiultanim.github.io/go/#website"
+      },
+      "about": {
+        "@id": "https://rafiultanim.github.io/go/#app"
+      },
+      "mainEntity": {
+        "@id": "https://rafiultanim.github.io/go/#app"
+      },
+      "hasPart": [
+        {
+          "@id": "https://rafiultanim.github.io/go/claude.html#how-to-start"
+        },
+        {
+          "@id": "https://rafiultanim.github.io/go/claude.html#faq"
+        }
+      ],
+      "inLanguage": "en",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://rafiultanim.github.io/go/assets/img/og-cover.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "keywords": "Anthropic Claude, Claude Sonnet 4, Claude 3.5 Haiku, Claude without login, OpenRouter, private AI chat, GO Race, GO by AraSpaceZ, AI writing"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rafiultanim.github.io/go/claude.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GO by AraSpaceZ",
+          "item": "https://rafiultanim.github.io/go/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anthropic Claude models",
+          "item": "https://rafiultanim.github.io/go/claude.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://rafiultanim.github.io/go/claude.html#how-to-start",
+      "name": "How to use Claude in GO - your key, your browser, four steps",
+      "url": "https://rafiultanim.github.io/go/claude.html#how-to-start",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open GO",
+          "text": "Go to https://rafiultanim.github.io/go/ in Chrome, Edge, Firefox or Safari. GO is a static browser app with no installation or build step.",
+          "url": "https://rafiultanim.github.io/go/claude.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Connect OpenRouter",
+          "text": "Open Settings → Connection, choose Cloud models and select OpenRouter. Paste a key from https://openrouter.ai/settings/keys or use Sign in with OpenRouter; it is stored only in this browser.",
+          "url": "https://rafiultanim.github.io/go/claude.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Select a Claude model",
+          "text": "Open the model chip, choose Cloud models and search for Claude. Pick Claude Sonnet 4 or Claude 3.5 Haiku from the quick picks or the live OpenRouter list.",
+          "url": "https://rafiultanim.github.io/go/claude.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Chat, compare and export",
+          "text": "Write your prompt, attach up to four images or text files if needed, or start GO Race to compare Claude with other models. Export chats as Markdown, JSON or HTML whenever you like.",
+          "url": "https://rafiultanim.github.io/go/claude.html#how-to-start"
+        }
+      ],
+      "description": "Connect OpenRouter, choose Claude Sonnet 4 or Claude 3.5 Haiku and start chatting or racing in GO."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rafiultanim.github.io/go/claude.html#faq",
+      "url": "https://rafiultanim.github.io/go/claude.html#faq",
+      "name": "FAQ - Anthropic Claude models",
+      "isPartOf": {
+        "@id": "https://rafiultanim.github.io/go/claude.html#webpage"
+      },
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GO the official Claude app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GO is an independent project by Rafiul Tanim at AraSpaceZ, not affiliated with, endorsed by or sponsored by Anthropic. Claude is Anthropic's model and product name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my Claude Pro subscription in GO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GO reaches Claude through OpenRouter API access with your own OpenRouter key or sign-in. It never asks for an Anthropic login or uses a Claude subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Claude models can I use in GO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GO's default quick picks include Claude Sonnet 4 and Claude 3.5 Haiku. Because the live list is fetched from OpenRouter, other Claude models available to your account may appear too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare Claude with ChatGPT or Gemini?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GO Race sends one prompt to several models in parallel, streams each answer in its own lane and can score them with an optional judge. Compare the results and adopt the answer you trust."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I attach files when using Claude in GO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GO supports up to four attachments per message: images up to 8 MB each and text or code files up to 150 KB each. How well Claude interprets a file depends on the selected model and provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are Claude chats stored in GO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In your browser's localStorage under the araspacz.go.* namespace. Prompts go directly from your browser to OpenRouter, and AraSpaceZ never receives your keys or chats through GO."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="landing guide-page">
+    <header class="guide-header">
+      <div class="landing-wrap guide-header-inner">
+        <a class="guide-brand" href="https://rafiultanim.github.io/go/" aria-label="GO by AraSpaceZ home">
+          <img src="assets/img/go.png" alt="GO by AraSpaceZ logo" width="30" height="30">
+          <span><strong>GO</strong> by AraSpaceZ</span>
+        </a>
+        <nav class="guide-nav" aria-label="GO AI guides">
+          <a href="chatgpt.html">ChatGPT</a>
+          <a href="gemini.html">Gemini</a>
+          <a href="grok.html">Grok</a>
+          <a href="claude.html" aria-current="page">Claude</a>
+          <a href="deepseek.html">DeepSeek</a>
+          <a href="local-ai.html">Local AI</a>
+          <a href="about.html">About</a>
+          <a class="guide-open" href="https://rafiultanim.github.io/go/">Open GO</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <div class="landing-wrap">
+        <ol>
+          <li><a href="https://rafiultanim.github.io/go/">GO by AraSpaceZ</a></li>
+          <li aria-current="page">Anthropic Claude models</li>
+        </ol>
+      </div>
+    </nav>
+        <main id="main">
+      <section class="landing-hero guide-hero" aria-labelledby="page-title">
+        <div class="landing-wrap">
+          <p class="landing-eyebrow">Anthropic Claude &middot; Sonnet 4 &middot; 3.5 Haiku</p>
+          <h1 id="page-title">Claude Sonnet 4 and 3.5 Haiku in GO: careful AI, no Claude login</h1>
+          <p class="landing-lead">GO by AraSpaceZ puts Anthropic's Claude Sonnet 4 and Claude 3.5 Haiku inside a private browser workspace for careful writing, structured analysis and clean code. Connect your own OpenRouter key and switch between Claude, GPT-4o, Gemini, Grok, DeepSeek and local models without changing apps. No Claude login, no GO account - and GO is an independent client, not the official Claude app.</p>
+          <div class="landing-actions">
+            <a class="landing-btn primary" href="https://rafiultanim.github.io/go/">Open GO and start chatting</a>
+            <a class="landing-btn" href="#how-to-start">How to get started</a>
+            <a class="landing-btn" href="about.html#guides">All AI model guides</a>
+          </div>
+          <ul class="landing-stats guide-facts" aria-label="Key facts about Anthropic Claude in GO">
+            <li><strong>2</strong><span>Claude models in GO's default quick picks</span></li>
+            <li><strong>OpenRouter</strong><span>API key or OpenRouter sign-in</span></li>
+            <li><strong>$0</strong><span>for GO itself; usage billed by OpenRouter</span></li>
+            <li><strong>Local</strong><span>keys and chat history stay in your browser</span></li>
+          </ul>
+        </div>
+      </section>
+
+    <section class="landing-section" id="models" aria-labelledby="models-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Claude models</p>
+          <h2 id="models-title">Two Claude models, two very different gears</h2>
+          <p>Both Claude models sit in GO's default OpenRouter quick picks. GO also fetches the live catalog, so any other Claude versions your account can use will appear in the picker too.</p>
+        </div>
+          <div class="landing-grid two">
+            <article class="landing-card">
+              <h3>Claude Sonnet 4</h3>
+              <ul class="landing-tags" aria-label="anthropic/claude-sonnet-4"><li>anthropic/claude-sonnet-4</li></ul>
+              <p>The heavy hitter for careful writing, editing, structured analysis, summaries and demanding coding help. Reach for Sonnet 4 when the task is longer or the bar is higher.</p>
+              <p class="landing-note">Availability and pricing are set by Anthropic and OpenRouter.</p>
+            </article>
+            <article class="landing-card">
+              <h3>Claude 3.5 Haiku</h3>
+              <ul class="landing-tags" aria-label="anthropic/claude-3.5-haiku"><li>anthropic/claude-3.5-haiku</li></ul>
+              <p>The quick, lighter Claude for everyday drafting, rewriting, crisp explanations and short coding questions - a sharp first pass before you scale up.</p>
+              <p class="landing-note">Like every quick pick, it follows the live OpenRouter model list.</p>
+            </article>
+          </div>
+          <p class="landing-note">GO includes no Anthropic API key and no free access. Availability, context limits and pricing are set by Anthropic and OpenRouter.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="use-cases" aria-labelledby="use-cases-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">What to use Claude for</p>
+          <h2 id="use-cases-title">Where Claude does its best work in GO</h2>
+        </div>
+          <div class="landing-grid two">
+            <article class="landing-card">
+              <h3>Editing and tone control</h3>
+              <p>Paste a draft and ask Claude to tighten the structure, cut repetition and match a specific voice without changing your meaning.</p>
+            </article>
+            <article class="landing-card">
+              <h3>Structured analysis</h3>
+              <p>Turn messy notes into decision tables, pros-and-cons lists, risk registers or executive summaries you can act on.</p>
+            </article>
+            <article class="landing-card">
+              <h3>Coding and review</h3>
+              <p>Ask for a walkthrough, a safer edge-case test or two implementations with trade-offs. Attach code files for context.</p>
+            </article>
+            <article class="landing-card">
+              <h3>A second opinion with GO Race</h3>
+              <p>Race Claude Sonnet 4 against GPT-4o, Gemini 2.5 Pro or DeepSeek R1 on the same prompt and read the answers side by side before you pick one.</p>
+            </article>
+          </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="claude-relationship" aria-labelledby="claude-relationship-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">GO vs Claude</p>
+          <h2 id="claude-relationship-title">Anthropic Claude and GO: your key, your browser, your history</h2>
+        </div>
+          <div class="landing-grid two">
+            <div>
+              <p>Claude is Anthropic's family of AI models and assistant products. GO is an independent project by Rafiul Tanim at AraSpaceZ - not affiliated with, endorsed by or sponsored by Anthropic. GO does not sign in with an Anthropic account and cannot touch a Claude subscription or your Claude history.</p>
+              <p>GO reaches Claude through the OpenRouter API with your own OpenRouter key or OpenRouter sign-in. Requests travel from your browser to OpenRouter and on to the model endpoint; OpenRouter and Anthropic bill usage under your account.</p>
+              <p>Inside GO, Claude gets the same local-first workspace as every other model: keys and chat history in localStorage, nine themes and focus mode, saved prompts, personas and export to Markdown, JSON or standalone HTML.</p>
+            </div>
+            <div class="landing-card">
+              <h3>Claude in GO vs the official Claude app</h3>
+              <ul class="landing-list">
+                <li><strong>Official Claude</strong> - Anthropic's own assistant, tied to an Anthropic account.</li>
+                <li><strong>GO</strong> - Independent browser workspace for Claude plus OpenAI, Google, xAI, DeepSeek and local models.</li>
+                <li><strong>Access</strong> - Your own OpenRouter key or OpenRouter sign-in. No Anthropic login.</li>
+                <li><strong>History</strong> - Stored in your browser and exportable.</li>
+                <li><strong>Cost</strong> - GO is free (MIT); Claude usage is billed by OpenRouter and Anthropic.</li>
+              </ul>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="claude-compare" aria-labelledby="claude-compare-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Model choice</p>
+          <h2 id="claude-compare-title">Claude Sonnet 4 vs Claude 3.5 Haiku in GO</h2>
+          <p>Both can handle everyday prompts. Choose by how deep the task goes and how fast you need the reply.</p>
+        </div>
+          <div class="landing-table-wrap" role="region" aria-label="Claude models compared in GO" tabindex="0">
+            <table class="landing-table">
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">Character</th><th scope="col">Best for</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Claude Sonnet 4<br><code>anthropic/claude-sonnet-4</code></td><td>General-purpose Claude</td><td>Longer writing, careful editing, analysis and coding where quality matters.</td></tr>
+                <tr><td>Claude 3.5 Haiku<br><code>anthropic/claude-3.5-haiku</code></td><td>Smaller, faster Claude</td><td>Quick rewrites, summaries, simple explanations and everyday drafting.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="landing-note">Practical guidance, not benchmark claims. Check live pricing on OpenRouter, and test both on your own prompts in GO Race.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="how-to-start" aria-labelledby="how-to-start-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">How to start</p>
+          <h2 id="how-to-start-title">How to use Claude in GO - four steps, no Claude login</h2>
+          <p>Claude models are reached through OpenRouter. Connect your account, pick a Claude model and start a conversation.</p>
+        </div>
+          <ol class="landing-steps">
+            <li>
+              <h3>Open GO</h3>
+              <p>Go to https://rafiultanim.github.io/go/ in Chrome, Edge, Firefox or Safari. GO is a static browser app with no installation or build step.</p>
+            </li>
+            <li>
+              <h3>Connect OpenRouter</h3>
+              <p>Open Settings → Connection, choose Cloud models and select OpenRouter. Paste a key from https://openrouter.ai/settings/keys or use Sign in with OpenRouter; it is stored only in this browser.</p>
+            </li>
+            <li>
+              <h3>Select a Claude model</h3>
+              <p>Open the model chip, choose Cloud models and search for Claude. Pick Claude Sonnet 4 or Claude 3.5 Haiku from the quick picks or the live OpenRouter list.</p>
+            </li>
+            <li>
+              <h3>Chat, compare and export</h3>
+              <p>Write your prompt, attach up to four images or text files if needed, or start GO Race to compare Claude with other models. Export chats as Markdown, JSON or HTML whenever you like.</p>
+            </li>
+          </ol>
+        <p class="landing-note">If a Claude model is missing from your live list, refresh the model list or check its availability and price on OpenRouter.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="prompts" aria-labelledby="prompts-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Prompt ideas</p>
+          <h2 id="prompts-title">Four prompts worth stealing for Claude in GO</h2>
+        </div>
+          <ul class="landing-list landing-card">
+            <li><strong>Editing pass:</strong> "Edit this draft for clarity and flow without changing my meaning: [paste text]. Show the edited version first, then list the five biggest changes."</li>
+            <li><strong>Meeting notes:</strong> "Turn these meeting notes into decisions, owners, open questions and next steps in a table: [paste notes]."</li>
+            <li><strong>Code review:</strong> "Review this function for readability and edge cases, then write a cleaner version and one test: [paste code]."</li>
+            <li><strong>Decision table:</strong> "Compare two options for [decision] in a table with cost, risk, upside and what evidence would change my mind."</li>
+          </ul>
+          <p class="landing-note">Save the prompts you reuse to the library and build personas for recurring roles such as editor, reviewer or tutor.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="faq" aria-labelledby="faq-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">FAQ</p>
+          <h2 id="faq-title">Anthropic Claude in GO - frequently asked questions</h2>
+          <p>Straight answers about using this model family in GO by AraSpaceZ.</p>
+        </div>
+          <div class="landing-faq">
+            <article class="landing-faq-item">
+              <h3>Is GO the official Claude app?</h3>
+              <p>No. GO is an independent project by Rafiul Tanim at AraSpaceZ, not affiliated with, endorsed by or sponsored by Anthropic. Claude is Anthropic's model and product name.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Can I use my Claude Pro subscription in GO?</h3>
+              <p>No. GO reaches Claude through OpenRouter API access with your own OpenRouter key or sign-in. It never asks for an Anthropic login or uses a Claude subscription.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Which Claude models can I use in GO?</h3>
+              <p>GO's default quick picks include Claude Sonnet 4 and Claude 3.5 Haiku. Because the live list is fetched from OpenRouter, other Claude models available to your account may appear too.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Can I compare Claude with ChatGPT or Gemini?</h3>
+              <p>Yes. GO Race sends one prompt to several models in parallel, streams each answer in its own lane and can score them with an optional judge. Compare the results and adopt the answer you trust.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Can I attach files when using Claude in GO?</h3>
+              <p>Yes. GO supports up to four attachments per message: images up to 8 MB each and text or code files up to 150 KB each. How well Claude interprets a file depends on the selected model and provider.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Where are Claude chats stored in GO?</h3>
+              <p>In your browser's localStorage under the araspacz.go.* namespace. Prompts go directly from your browser to OpenRouter, and AraSpaceZ never receives your keys or chats through GO.</p>
+            </article>
+          </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="cta-title">
+      <div class="landing-wrap">
+        <div class="guide-cta">
+          <h2 id="cta-title">Try Claude Sonnet 4 and 3.5 Haiku in GO</h2>
+          <p>Open GO, connect OpenRouter and bring Claude into your workspace - then race it against GPT-4o, Gemini or DeepSeek on a prompt that matters to you.</p>
+          <div class="landing-actions">
+            <a class="landing-btn primary" href="https://rafiultanim.github.io/go/">Open GO free</a>
+            <a class="landing-btn" href="about.html#guides">All AI model guides</a>
+            <a class="landing-btn" href="about.html#faq">GO FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="related-title">
+      <div class="landing-wrap">
+          <div class="landing-section-head">
+            <p class="landing-kicker">More AI guides</p>
+            <h2 id="related-title">Other AI models you can use in GO</h2>
+            <p>Each guide covers what the model family does well, how GO connects to it and how to get started in minutes.</p>
+          </div>
+        <div class="guide-related-grid">
+            <a class="guide-related-card" href="chatgpt.html">
+              <span>ChatGPT &amp; OpenAI</span>
+              <strong>ChatGPT models in GO: GPT-4o without a ChatGPT login</strong>
+              <em>What GPT-4o and GPT-4o mini do well, how GO relates to ChatGPT, and how to plug in OpenRouter in minutes.</em>
+            </a>
+            <a class="guide-related-card" href="gemini.html">
+              <span>Google Gemini</span>
+              <strong>Gemini 2.5 Pro, 2.5 Flash &amp; 2.0 Flash in GO</strong>
+              <em>Long-context explanations, current-source research and fast daily drafts with Google's Gemini family - via your own OpenRouter key.</em>
+            </a>
+            <a class="guide-related-card" href="grok.html">
+              <span>xAI Grok</span>
+              <strong>Grok 2 in GO: a second opinion, no X login</strong>
+              <em>Put xAI Grok 2 against GPT-4o, Gemini or Claude with GO Race. No X account, no X data - just your key and your browser.</em>
+            </a>
+            <a class="guide-related-card" href="deepseek.html">
+              <span>DeepSeek</span>
+              <strong>DeepSeek V3 &amp; R1 in GO: chat, code, reasoning</strong>
+              <em>V3 as your everyday chat and coding workhorse; R1 for visible step-by-step reasoning - cloud via OpenRouter or served locally.</em>
+            </a>
+            <a class="guide-related-card" href="local-ai.html">
+              <span>Local LLMs</span>
+              <strong>Local AI in GO: Ollama, LM Studio, vLLM &amp; llama.cpp</strong>
+              <em>Four presets, no cloud key and prompts that stay on your machine. Connect GO to your own OpenAI-compatible server.</em>
+            </a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+        <footer class="landing-footer">
+      <div class="landing-wrap">
+        <div class="landing-footer-inner">
+          <p><strong>GO by AraSpaceZ</strong> - eight model families, four provider routes, zero accounts. Private multi-model AI chat for ChatGPT models, Gemini, Grok, Claude, DeepSeek and local LLMs. Created by Rafiul Tanim and AraSpaceZ.</p>
+          <nav class="landing-footer-links" aria-label="Footer links">
+            <a href="https://rafiultanim.github.io/go/">Open app</a>
+            <a href="about.html">About GO</a>
+            <a href="chatgpt.html">ChatGPT</a>
+            <a href="gemini.html">Gemini</a>
+            <a href="grok.html">Grok</a>
+            <a href="claude.html">Claude</a>
+            <a href="deepseek.html">DeepSeek</a>
+            <a href="local-ai.html">Local AI</a>
+            <a href="sitemap.xml">Sitemap</a>
+            <a href="llms.txt">llms.txt</a>
+          </nav>
+        </div>
+        <p class="landing-disclaimer">GO is an independent project and is not affiliated with OpenAI, Google, xAI, Anthropic, DeepSeek, Meta, Alibaba, Mistral, OpenRouter or any other model provider. ChatGPT, Gemini, Grok, Claude and other product names are trademarks of their respective owners. &copy; 2026 AraSpaceZ &middot; GO.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

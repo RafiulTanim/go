@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030304">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="GO by AraSpaceZ">
+
+  <title>Local AI Chat in GO - Ollama, LM Studio, vLLM, llama.cpp</title>
+  <meta name="description" content="Connect GO to Ollama, LM Studio, vLLM or llama.cpp for local AI chat with no cloud key. Prompts stay on your machine; OpenRouter is only for media and search.">
+  <meta name="keywords" content="local AI, local LLM, offline AI chat, Ollama, LM Studio, vLLM, llama.cpp, OpenAI-compatible server, private AI, local chatbot, GO by AraSpaceZ">
+  <meta name="author" content="Rafiul Tanim">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://rafiultanim.github.io/go/local-ai.html">
+  <link rel="alternate" hreflang="en" href="https://rafiultanim.github.io/go/local-ai.html">
+  <link rel="alternate" hreflang="x-default" href="https://rafiultanim.github.io/go/local-ai.html">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="GO by AraSpaceZ for AI assistants">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/go.png">
+  <link rel="icon" type="image/png" href="assets/img/go.png">
+  <link rel="apple-touch-icon" href="assets/img/go.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GO by AraSpaceZ">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Local AI Chat in GO - Ollama, LM Studio, vLLM, llama.cpp">
+  <meta property="og:description" content="Connect GO to Ollama, LM Studio, vLLM or llama.cpp for local AI chat with no cloud key. Prompts stay on your machine; OpenRouter is only for media and search.">
+  <meta property="og:url" content="https://rafiultanim.github.io/go/local-ai.html">
+  <meta property="og:image" content="https://rafiultanim.github.io/go/assets/img/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local AI Chat in GO - Ollama, LM Studio, vLLM, llama.cpp">
+  <meta name="twitter:description" content="Connect GO to Ollama, LM Studio, vLLM or llama.cpp for local AI chat with no cloud key. Prompts stay on your machine; OpenRouter is only for media and search.">
+  <meta name="twitter:image" content="https://rafiultanim.github.io/go/assets/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rafiultanim.github.io/go/#website",
+      "url": "https://rafiultanim.github.io/go/",
+      "name": "GO by AraSpaceZ",
+      "alternateName": [
+        "GO",
+        "AraSpaceZ GO",
+        "GO AI Chat"
+      ],
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "description": "GO by AraSpaceZ is a free, open-source, browser-native AI workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs. No GO account, no GO server, no telemetry - your keys and chats stay in your browser."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://rafiultanim.github.io/go/#organization",
+      "name": "AraSpaceZ",
+      "url": "https://github.com/araspacez",
+      "sameAs": [
+        "https://github.com/araspacez",
+        "https://github.com/araspacez/GO"
+      ],
+      "founder": {
+        "@id": "https://rafiultanim.github.io/go/#developer"
+      },
+      "email": "rafiultanimbusiness@gmail.com",
+      "description": "AraSpaceZ is the company behind GO - a free, open-source, browser-native AI workspace with eight model families, four provider routes, no GO accounts, no GO server and no telemetry."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rafiultanim.github.io/go/#developer",
+      "name": "Rafiul Tanim",
+      "url": "https://github.com/RafiulTanim",
+      "sameAs": [
+        "https://github.com/RafiulTanim"
+      ],
+      "jobTitle": "Founder and CEO, AraSpaceZ",
+      "worksFor": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "description": "Rafiul Tanim is the developer of GO and founder and CEO of AraSpaceZ. GO is a free, open-source, browser-native AI workspace for chatting with eight model families and local LLMs from one private tab."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://rafiultanim.github.io/go/#app",
+      "name": "GO",
+      "alternateName": [
+        "GO by AraSpaceZ",
+        "AraSpaceZ GO",
+        "GO AI Chat",
+        "GO private AI chat"
+      ],
+      "url": "https://rafiultanim.github.io/go/",
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "AI chat workspace",
+      "operatingSystem": "Any (modern web browser)",
+      "browserRequirements": "Requires JavaScript. Works in Chrome, Edge, Firefox and Safari.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "GO is free and open source under the MIT License. Cloud AI usage is billed by the provider you connect; local inference has no API fee."
+      },
+      "creator": {
+        "@id": "https://rafiultanim.github.io/go/#organization"
+      },
+      "author": {
+        "@id": "https://rafiultanim.github.io/go/#developer"
+      },
+      "description": "GO by AraSpaceZ is a free, open-source, browser-native AI workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs. No GO account, no GO server, no telemetry - your keys and chats stay in your browser.",
+      "featureList": [
+        "Private, browser-native multi-model AI chat with no GO account and no GO server",
+        "Chat with OpenAI GPT-4o and GPT-4o mini (ChatGPT models), Google Gemini 2.5 Pro and Flash, xAI Grok 2, Anthropic Claude Sonnet 4 and 3.5 Haiku, DeepSeek V3 and R1, Llama, Qwen and Mistral through OpenRouter",
+        "Run local models with Ollama, LM Studio, vLLM or llama.cpp - no cloud key needed for local chat",
+        "GO Race: send one prompt to 2, 4 or 6 models in parallel, stream every answer side by side and score them with an optional judge",
+        "Image and video generation through OpenRouter media models, with 5, 10 or 15-second video durations",
+        "Web search via OpenRouter, personas, saved prompts, up to four attachments per message, voice input and read-aloud",
+        "Nine themes, focus mode, command palette and offline toolbox utilities",
+        "Export chats as Markdown, JSON or standalone HTML; keys and chat history stay in the browser localStorage"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rafiultanim.github.io/go/local-ai.html#webpage",
+      "url": "https://rafiultanim.github.io/go/local-ai.html",
+      "name": "Local AI Chat in GO - Ollama, LM Studio, vLLM, llama.cpp",
+      "description": "Connect GO to Ollama, LM Studio, vLLM or llama.cpp for local AI chat with no cloud key. Prompts stay on your machine; OpenRouter is only for media and search.",
+      "isPartOf": {
+        "@id": "https://rafiultanim.github.io/go/#website"
+      },
+      "about": {
+        "@id": "https://rafiultanim.github.io/go/#app"
+      },
+      "mainEntity": {
+        "@id": "https://rafiultanim.github.io/go/#app"
+      },
+      "hasPart": [
+        {
+          "@id": "https://rafiultanim.github.io/go/local-ai.html#how-to-start"
+        },
+        {
+          "@id": "https://rafiultanim.github.io/go/local-ai.html#faq"
+        }
+      ],
+      "inLanguage": "en",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://rafiultanim.github.io/go/assets/img/og-cover.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "GO by AraSpaceZ - private multi-model AI chat workspace for GPT-4o, Gemini, Grok, Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "keywords": "local AI, local LLM, offline AI chat, Ollama, LM Studio, vLLM, llama.cpp, OpenAI-compatible server, private AI, local chatbot, GO by AraSpaceZ"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rafiultanim.github.io/go/local-ai.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GO by AraSpaceZ",
+          "item": "https://rafiultanim.github.io/go/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Local AI models",
+          "item": "https://rafiultanim.github.io/go/local-ai.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://rafiultanim.github.io/go/local-ai.html#how-to-start",
+      "name": "How to connect GO to a local AI server - four steps to private chat",
+      "url": "https://rafiultanim.github.io/go/local-ai.html#how-to-start",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Start your local AI server",
+          "text": "Launch Ollama, LM Studio, vLLM or llama.cpp and load a compatible model. Confirm the OpenAI-compatible base URL, such as http://localhost:11434/v1 for Ollama or http://localhost:1234/v1 for LM Studio.",
+          "url": "https://rafiultanim.github.io/go/local-ai.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Open GO and select the Local provider",
+          "text": "Open https://rafiultanim.github.io/go/, go to Settings → Connection, choose Local models and pick a preset or enter your own server URL. A key is usually not needed, though an optional field is available.",
+          "url": "https://rafiultanim.github.io/go/local-ai.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Fetch or type a model name",
+          "text": "Refresh the model list to pull from your server's /models endpoint, or enter the model name exactly as your server reports it - for example, a model loaded in Ollama or LM Studio.",
+          "url": "https://rafiultanim.github.io/go/local-ai.html#how-to-start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Chat locally and check the connection",
+          "text": "Pick Local models and your model from the model chip, then send a prompt. If GO cannot reach the server, confirm it is running and permits cross-origin requests from the page's origin.",
+          "url": "https://rafiultanim.github.io/go/local-ai.html#how-to-start"
+        }
+      ],
+      "description": "Point GO's Local provider at Ollama, LM Studio, vLLM or llama.cpp and start chatting without a cloud API key."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rafiultanim.github.io/go/local-ai.html#faq",
+      "url": "https://rafiultanim.github.io/go/local-ai.html#faq",
+      "name": "FAQ - Local AI models",
+      "isPartOf": {
+        "@id": "https://rafiultanim.github.io/go/local-ai.html#webpage"
+      },
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does GO include any local AI models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GO is the browser interface. You install and run Ollama, LM Studio, vLLM or llama.cpp yourself and load compatible models; GO connects to the OpenAI-compatible endpoint those servers expose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is local AI chat in GO free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GO is free and open source, and local inference carries no per-token API fee. You provide the hardware and pay for the electricity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use GO completely offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Local chat works without a cloud provider once the GO page has loaded (or you self-host the static files) and your local server is running. On the hosted site, Google Fonts and Highlight.js load from CDNs at runtime. Image generation, video generation and web search use OpenRouter and need internet plus an OpenRouter key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't GO reach my local Ollama or LM Studio server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that the server is running, that the base URL ends in /v1 and matches the server's port, and that the server allows cross-origin requests (CORS) from the page's origin. Then refresh the model list in GO or type the model name manually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I generate images, videos or use web search with a local model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Those features run through OpenRouter and require an OpenRouter key and an internet connection. The Local provider handles local chat; image, video and web search stay cloud tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GO an alternative to Ollama or LM Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ollama, LM Studio, vLLM and llama.cpp run the models on your machine; GO is the chat workspace that connects to them, with saved chats, personas, prompts and export."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="landing guide-page">
+    <header class="guide-header">
+      <div class="landing-wrap guide-header-inner">
+        <a class="guide-brand" href="https://rafiultanim.github.io/go/" aria-label="GO by AraSpaceZ home">
+          <img src="assets/img/go.png" alt="GO by AraSpaceZ logo" width="30" height="30">
+          <span><strong>GO</strong> by AraSpaceZ</span>
+        </a>
+        <nav class="guide-nav" aria-label="GO AI guides">
+          <a href="chatgpt.html">ChatGPT</a>
+          <a href="gemini.html">Gemini</a>
+          <a href="grok.html">Grok</a>
+          <a href="claude.html">Claude</a>
+          <a href="deepseek.html">DeepSeek</a>
+          <a href="local-ai.html" aria-current="page">Local AI</a>
+          <a href="about.html">About</a>
+          <a class="guide-open" href="https://rafiultanim.github.io/go/">Open GO</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <div class="landing-wrap">
+        <ol>
+          <li><a href="https://rafiultanim.github.io/go/">GO by AraSpaceZ</a></li>
+          <li aria-current="page">Local AI models</li>
+        </ol>
+      </div>
+    </nav>
+        <main id="main">
+      <section class="landing-hero guide-hero" aria-labelledby="page-title">
+        <div class="landing-wrap">
+          <p class="landing-eyebrow">Local LLMs &middot; Ollama &middot; LM Studio &middot; vLLM &middot; llama.cpp</p>
+          <h1 id="page-title">Local AI in GO: private chat with Ollama, LM Studio, vLLM and llama.cpp</h1>
+          <p class="landing-lead">GO by AraSpaceZ connects directly to an OpenAI-compatible AI server on your own computer. Pick the Local provider, point it at Ollama, LM Studio, vLLM or llama.cpp and chat with no cloud API key. Local prompts and answers travel only between your browser and your server - no GO account, no GO server, no telemetry.</p>
+          <div class="landing-actions">
+            <a class="landing-btn primary" href="https://rafiultanim.github.io/go/">Open GO and start chatting</a>
+            <a class="landing-btn" href="#how-to-start">How to get started</a>
+            <a class="landing-btn" href="about.html#guides">All AI model guides</a>
+          </div>
+          <ul class="landing-stats guide-facts" aria-label="Key facts about local AI in GO">
+            <li><strong>4</strong><span>local server presets built into GO</span></li>
+            <li><strong>No key</strong><span>required for local chat</span></li>
+            <li><strong>Local</strong><span>prompts stay on your machine</span></li>
+            <li><strong>$0</strong><span>API fee - GO is free and open source</span></li>
+          </ul>
+        </div>
+      </section>
+
+    <section class="landing-section" id="servers" aria-labelledby="servers-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Local servers</p>
+          <h2 id="servers-title">Four local servers. One Local provider. Zero cloud keys.</h2>
+          <p>GO's Local provider speaks to any OpenAI-compatible server. Four presets are built in; edit the URL if your setup runs on another host or port.</p>
+        </div>
+          <div class="landing-grid four">
+            <article class="landing-card">
+              <h3>Ollama</h3>
+              <ul class="landing-tags" aria-label="http://localhost:11434/v1"><li>http://localhost:11434/v1</li></ul>
+              <p>The popular local model runner. Serve a model with Ollama, pick the Ollama preset in GO, and you are chatting privately.</p>
+            </article>
+            <article class="landing-card">
+              <h3>LM Studio</h3>
+              <ul class="landing-tags" aria-label="http://localhost:1234/v1"><li>http://localhost:1234/v1</li></ul>
+              <p>Run local models from LM Studio's desktop app, start its local server and connect GO to the endpoint it shows.</p>
+            </article>
+            <article class="landing-card">
+              <h3>vLLM</h3>
+              <ul class="landing-tags" aria-label="http://localhost:8000/v1"><li>http://localhost:8000/v1</li></ul>
+              <p>A high-throughput inference server for compatible models. Point GO at its OpenAI-compatible base URL.</p>
+            </article>
+            <article class="landing-card">
+              <h3>llama.cpp</h3>
+              <ul class="landing-tags" aria-label="http://localhost:8080/v1"><li>http://localhost:8080/v1</li></ul>
+              <p>Serve GGUF models with llama.cpp's OpenAI-compatible server and connect GO through the preset endpoint.</p>
+            </article>
+          </div>
+          <p class="landing-note">Endpoints above are GO's built-in presets. Your server's actual host, port and API compatibility may differ - check its documentation. GO bundles no model weights and no inference runtime.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="how-to-start" aria-labelledby="how-to-start-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">How to start</p>
+          <h2 id="how-to-start-title">How to connect GO to your local AI server</h2>
+          <p>Four steps from a running model server to a private chat in GO. You supply the server - Ollama, LM Studio, vLLM or llama.cpp - and GO brings the workspace.</p>
+        </div>
+          <ol class="landing-steps">
+            <li>
+              <h3>Start your local AI server</h3>
+              <p>Launch Ollama, LM Studio, vLLM or llama.cpp and load a compatible model. Confirm the OpenAI-compatible base URL, such as http://localhost:11434/v1 for Ollama or http://localhost:1234/v1 for LM Studio.</p>
+            </li>
+            <li>
+              <h3>Open GO and select the Local provider</h3>
+              <p>Open https://rafiultanim.github.io/go/, go to Settings → Connection, choose Local models and pick a preset or enter your own server URL. A key is usually not needed, though an optional field is available.</p>
+            </li>
+            <li>
+              <h3>Fetch or type a model name</h3>
+              <p>Refresh the model list to pull from your server's /models endpoint, or enter the model name exactly as your server reports it - for example, a model loaded in Ollama or LM Studio.</p>
+            </li>
+            <li>
+              <h3>Chat locally and check the connection</h3>
+              <p>Pick Local models and your model from the model chip, then send a prompt. If GO cannot reach the server, confirm it is running and permits cross-origin requests from the page's origin.</p>
+            </li>
+          </ol>
+        <p class="landing-note">Browser pages can call a local server only if that server allows cross-origin requests (CORS) from the page's origin. If GO cannot reach your server, check its CORS settings and base URL.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="local-vs-cloud" aria-labelledby="local-vs-cloud-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Local vs cloud</p>
+          <h2 id="local-vs-cloud-title">Local models vs cloud models in GO</h2>
+          <p>Same interface, same chat history, very different path for your data. Here is what changes when you switch to the Local provider.</p>
+        </div>
+          <div class="landing-table-wrap" role="region" aria-label="Local models compared with cloud providers in GO" tabindex="0">
+            <table class="landing-table">
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">Local provider (Ollama, LM Studio, vLLM, llama.cpp)</th><th scope="col">Cloud providers (OpenRouter, Yomi API, SiliconFlow)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Where do chat prompts go?</td><td>Straight from your browser to the local server you configure.</td><td>Straight from your browser to the cloud provider you selected.</td></tr>
+                <tr><td>API key needed for chat?</td><td>No key required by GO; an optional field is there if your server uses one.</td><td>Yes - your own provider API key or sign-in.</td></tr>
+                <tr><td>Per-token API fee?</td><td>None from GO or a cloud provider; you use your own hardware.</td><td>Billed by your provider under your account.</td></tr>
+                <tr><td>Hardware</td><td>Your CPU, RAM and GPU decide speed and usable model size.</td><td>Runs on the provider's infrastructure.</td></tr>
+                <tr><td>Image, video and web search</td><td>These tools run through OpenRouter and need an OpenRouter key plus internet.</td><td>Image, video and web search run through OpenRouter with an OpenRouter key.</td></tr>
+                <tr><td>Best for</td><td>Privacy-sensitive chat, offline-friendly workflows and open-weight experiments.</td><td>Larger hosted models and built-in media features.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="landing-note">With the Local provider, chat requests go straight to your server. The hosted GO page itself still needs internet the first time unless you self-host the static files; Google Fonts and Highlight.js also load from CDNs at runtime on the hosted site.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="why-local" aria-labelledby="why-local-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Why local AI</p>
+          <h2 id="why-local-title">Why people run local models with GO</h2>
+        </div>
+          <div class="landing-grid three">
+            <article class="landing-card">
+              <h3>Keep prompts on your machine</h3>
+              <p>With the Local provider, chat requests stay between your browser and your server, so you decide what leaves your device.</p>
+            </article>
+            <article class="landing-card">
+              <h3>No per-token API bills</h3>
+              <p>Local inference carries no cloud token charges. You use your own hardware, and GO keeps local models out of your estimated spend.</p>
+            </article>
+            <article class="landing-card">
+              <h3>Experiment with open-weight models</h3>
+              <p>Ollama, LM Studio, vLLM and llama.cpp serve a wide range of open-weight models. GO is the workspace; you stay in control of runtimes and model files.</p>
+            </article>
+          </div>
+          <p class="landing-note">Local quality and speed depend on your hardware, model size and runtime. GO includes no models, runtimes or hardware tuning - check each runner's documentation for setup and model support.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="local-troubleshooting" aria-labelledby="local-troubleshooting-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">Troubleshooting</p>
+          <h2 id="local-troubleshooting-title">Five checks when GO cannot reach your local server</h2>
+        </div>
+          <ul class="landing-list landing-card">
+            <li><strong>Server is running</strong> - Confirm Ollama, LM Studio, vLLM or llama.cpp is up and serving an OpenAI-compatible API before refreshing the model list in GO.</li>
+            <li><strong>Base URL and port</strong> - The URL usually ends in <code>/v1</code>. Match it to the port in your server logs - the presets are starting points, not a guarantee for every setup.</li>
+            <li><strong>Model is loaded</strong> - Make sure at least one model is pulled or loaded in the server, then refresh the model list in GO or type the model name manually.</li>
+            <li><strong>Cross-origin requests</strong> - Browser pages can call a local server only when that server allows requests from the page's origin (CORS). Check your server's docs for enabling CORS.</li>
+            <li><strong>Cloud-only tools</strong> - Image generation, video generation and web search use OpenRouter and still ask for an OpenRouter key even when the Local provider is active.</li>
+          </ul>
+      </div>
+    </section>
+
+    <section class="landing-section" id="faq" aria-labelledby="faq-title">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <p class="landing-kicker">FAQ</p>
+          <h2 id="faq-title">Local AI with GO - frequently asked questions</h2>
+          <p>Straight answers about using local models in GO by AraSpaceZ.</p>
+        </div>
+          <div class="landing-faq">
+            <article class="landing-faq-item">
+              <h3>Does GO include any local AI models?</h3>
+              <p>No. GO is the browser interface. You install and run Ollama, LM Studio, vLLM or llama.cpp yourself and load compatible models; GO connects to the OpenAI-compatible endpoint those servers expose.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Is local AI chat in GO free?</h3>
+              <p>Yes. GO is free and open source, and local inference carries no per-token API fee. You provide the hardware and pay for the electricity.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Can I use GO completely offline?</h3>
+              <p>Local chat works without a cloud provider once the GO page has loaded (or you self-host the static files) and your local server is running. On the hosted site, Google Fonts and Highlight.js load from CDNs at runtime. Image generation, video generation and web search use OpenRouter and need internet plus an OpenRouter key.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Why can't GO reach my local Ollama or LM Studio server?</h3>
+              <p>Check that the server is running, that the base URL ends in /v1 and matches the server's port, and that the server allows cross-origin requests (CORS) from the page's origin. Then refresh the model list in GO or type the model name manually.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Can I generate images, videos or use web search with a local model?</h3>
+              <p>Those features run through OpenRouter and require an OpenRouter key and an internet connection. The Local provider handles local chat; image, video and web search stay cloud tools.</p>
+            </article>
+            <article class="landing-faq-item">
+              <h3>Is GO an alternative to Ollama or LM Studio?</h3>
+              <p>No. Ollama, LM Studio, vLLM and llama.cpp run the models on your machine; GO is the chat workspace that connects to them, with saved chats, personas, prompts and export.</p>
+            </article>
+          </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="cta-title">
+      <div class="landing-wrap">
+        <div class="guide-cta">
+          <h2 id="cta-title">Try GO with your local AI server</h2>
+          <p>Open GO, choose Local models in Settings → Connection and point it at Ollama, LM Studio, vLLM or llama.cpp. No cloud key is needed for local chat.</p>
+          <div class="landing-actions">
+            <a class="landing-btn primary" href="https://rafiultanim.github.io/go/">Open GO free</a>
+            <a class="landing-btn" href="about.html#guides">All AI model guides</a>
+            <a class="landing-btn" href="about.html#faq">GO FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="related-title">
+      <div class="landing-wrap">
+          <div class="landing-section-head">
+            <p class="landing-kicker">More AI guides</p>
+            <h2 id="related-title">Other AI models you can use in GO</h2>
+            <p>Each guide covers what the model family does well, how GO connects to it and how to get started in minutes.</p>
+          </div>
+        <div class="guide-related-grid">
+            <a class="guide-related-card" href="chatgpt.html">
+              <span>ChatGPT &amp; OpenAI</span>
+              <strong>ChatGPT models in GO: GPT-4o without a ChatGPT login</strong>
+              <em>What GPT-4o and GPT-4o mini do well, how GO relates to ChatGPT, and how to plug in OpenRouter in minutes.</em>
+            </a>
+            <a class="guide-related-card" href="gemini.html">
+              <span>Google Gemini</span>
+              <strong>Gemini 2.5 Pro, 2.5 Flash &amp; 2.0 Flash in GO</strong>
+              <em>Long-context explanations, current-source research and fast daily drafts with Google's Gemini family - via your own OpenRouter key.</em>
+            </a>
+            <a class="guide-related-card" href="grok.html">
+              <span>xAI Grok</span>
+              <strong>Grok 2 in GO: a second opinion, no X login</strong>
+              <em>Put xAI Grok 2 against GPT-4o, Gemini or Claude with GO Race. No X account, no X data - just your key and your browser.</em>
+            </a>
+            <a class="guide-related-card" href="claude.html">
+              <span>Anthropic Claude</span>
+              <strong>Claude Sonnet 4 &amp; 3.5 Haiku in GO</strong>
+              <em>Careful editing, structured analysis and clean code with Anthropic's Claude family - then race it against the rest in GO.</em>
+            </a>
+            <a class="guide-related-card" href="deepseek.html">
+              <span>DeepSeek</span>
+              <strong>DeepSeek V3 &amp; R1 in GO: chat, code, reasoning</strong>
+              <em>V3 as your everyday chat and coding workhorse; R1 for visible step-by-step reasoning - cloud via OpenRouter or served locally.</em>
+            </a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+        <footer class="landing-footer">
+      <div class="landing-wrap">
+        <div class="landing-footer-inner">
+          <p><strong>GO by AraSpaceZ</strong> - eight model families, four provider routes, zero accounts. Private multi-model AI chat for ChatGPT models, Gemini, Grok, Claude, DeepSeek and local LLMs. Created by Rafiul Tanim and AraSpaceZ.</p>
+          <nav class="landing-footer-links" aria-label="Footer links">
+            <a href="https://rafiultanim.github.io/go/">Open app</a>
+            <a href="about.html">About GO</a>
+            <a href="chatgpt.html">ChatGPT</a>
+            <a href="gemini.html">Gemini</a>
+            <a href="grok.html">Grok</a>
+            <a href="claude.html">Claude</a>
+            <a href="deepseek.html">DeepSeek</a>
+            <a href="local-ai.html">Local AI</a>
+            <a href="sitemap.xml">Sitemap</a>
+            <a href="llms.txt">llms.txt</a>
+          </nav>
+        </div>
+        <p class="landing-disclaimer">GO is an independent project and is not affiliated with OpenAI, Google, xAI, Anthropic, DeepSeek, Meta, Alibaba, Mistral, OpenRouter or any other model provider. ChatGPT, Gemini, Grok, Claude and other product names are trademarks of their respective owners. &copy; 2026 AraSpaceZ &middot; GO.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

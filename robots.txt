@@ -1,0 +1,6 @@
+# GO by AraSpaceZ - https://rafiultanim.github.io/go/
+# Private multi-model AI chat for ChatGPT models, Gemini, Grok, Claude, DeepSeek and local LLMs.
+User-agent: *
+Allow: /
+
+Sitemap: https://rafiultanim.github.io/go/sitemap.xml

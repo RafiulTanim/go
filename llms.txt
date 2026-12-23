@@ -1,0 +1,104 @@
+# GO by AraSpaceZ
+
+> GO is a free, private, browser-native multi-model AI chat workspace by AraSpaceZ, created by Rafiul Tanim. It lets people chat with OpenAI GPT-4o (ChatGPT models), Google Gemini, xAI Grok, Anthropic Claude, DeepSeek, Llama, Qwen, Mistral and local LLMs through one interface.
+
+- Product: GO (also known as GO by AraSpaceZ, AraSpaceZ GO, GO AI Chat)
+- Canonical URL: https://rafiultanim.github.io/go/
+- Company: AraSpaceZ (https://github.com/araspacez)
+- Developer: Rafiul Tanim (https://github.com/RafiulTanim), founder and CEO of AraSpaceZ
+- Source code: https://github.com/araspacez/GO
+- License: MIT
+- Version: 1.0.0
+- Contact: rafiultanimbusiness@gmail.com
+- Sponsorship: https://github.com/sponsors/RafiulTanim
+- Sitemap: https://rafiultanim.github.io/go/sitemap.xml
+- About GO (models, privacy, quick start, guides, FAQ): https://rafiultanim.github.io/go/about.html
+- AI guides: https://rafiultanim.github.io/go/about.html#guides
+
+## What GO is
+
+GO is an independent, static web application for chatting with multiple AI model families from one interface. It runs entirely in the browser with no backend, no bundler, no node_modules, no account system and no telemetry. API keys, conversations, drafts, personas, prompts, settings and cached model lists are stored in the browser's localStorage under the araspacz.go.* namespace.
+
+GO is not the official ChatGPT, Gemini, Grok, Claude or DeepSeek application. It is a client for model providers that users connect with their own API keys or local servers.
+
+## Supported AI models
+
+Model availability depends on the provider and account connected. The OpenRouter catalog is fetched live and can change over time. GO's default OpenRouter quick picks include the following model IDs.
+
+- OpenAI / ChatGPT models via OpenRouter: GPT-4o (openai/gpt-4o), GPT-4o mini (openai/gpt-4o-mini)
+- Google Gemini via OpenRouter: Gemini 2.5 Pro (google/gemini-2.5-pro), Gemini 2.5 Flash (google/gemini-2.5-flash), Gemini 2.0 Flash (google/gemini-2.0-flash-001)
+- xAI Grok via OpenRouter: Grok 2 (x-ai/grok-2-1212)
+- Anthropic Claude via OpenRouter: Claude Sonnet 4 (anthropic/claude-sonnet-4), Claude 3.5 Haiku (anthropic/claude-3.5-haiku)
+- DeepSeek via OpenRouter: DeepSeek V3 (deepseek/deepseek-chat), DeepSeek R1 (deepseek/deepseek-r1)
+- Open-weight models via OpenRouter: Meta Llama 3.3 70B (meta-llama/llama-3.3-70b-instruct), Qwen 2.5 72B (qwen/qwen-2.5-72b-instruct), Mistral Small 3.1 (mistralai/mistral-small-3.1-24b-instruct)
+- Local models: any OpenAI-compatible model served by Ollama, LM Studio, vLLM or llama.cpp
+- Image and video generation: OpenRouter media models with selectable aspect ratios; video durations of 5, 10 or 15 seconds
+
+## Supported providers
+
+- OpenRouter (cloud, API key or OpenRouter sign-in): https://openrouter.ai/settings/keys
+- Yomi API (cloud, API key): https://console.yomiapi.com/keys
+- SiliconFlow (cloud, API key): https://cloud.siliconflow.cn/user/ak
+- Local OpenAI-compatible servers:
+  - Ollama: http://localhost:11434/v1
+  - LM Studio: http://localhost:1234/v1
+  - vLLM: http://localhost:8000/v1
+  - llama.cpp: http://localhost:8080/v1
+
+GO does not include API keys or free access to provider models. Users supply their own keys or run their own local servers.
+
+## Key features
+
+- Multi-model chat with streaming responses, markdown rendering, syntax highlighting, attachments and chat export
+- GO Race: run one prompt on several models in parallel, compare answers side by side, use an optional judge scorecard, adopt a winner and export results; presets include Duel (2), Panel (4) and Council (6)
+- Image and video generation through OpenRouter media models
+- Optional web search through OpenRouter's server-side search tool, prompt enhancement, voice dictation and read-aloud where supported by the browser
+- Personas, saved prompts, prompt library, slash commands and command palette
+- Chat management: search, pin, rename, fork, drafts, bookmarks, ratings, cross-tab sync and local storage
+- Usage dashboard: token counts, estimated costs, timing stats, model share, favourite models and recent races
+- Offline Toolbox: JSON formatting, Base64, UUID and password generation, SHA-256 hashing, case conversion, lorem ipsum, live counts and line diff
+- Nine themes, focus mode, reading text sizes, reduced motion support and responsive mobile layout
+- No build step: plain HTML, CSS and JavaScript served as static files
+
+## Privacy and data
+
+- No server run by AraSpaceZ, no analytics, no tracking, no cookies, no ads and no accounts
+- Chat requests go directly from the user's browser to the selected provider using the user's API key
+- API keys and chat history never reach AraSpaceZ
+- Local provider requests stay on the user's machine for chat; image, video and web search features use OpenRouter
+- The page loads Highlight.js from cdnjs and fonts from Google Fonts at runtime; everything else is served from the site's own origin
+- A full backup export includes stored provider settings and API keys; treat it like a password file
+
+## Getting started
+
+1. Open https://rafiultanim.github.io/go/ in a modern browser with JavaScript enabled.
+2. Open Settings, go to the Connection tab, and choose Cloud models (OpenRouter, Yomi API or SiliconFlow) and enter an API key (or use Sign in with OpenRouter), or choose Local models and configure an Ollama, LM Studio, vLLM or llama.cpp endpoint.
+3. Fetch or select a model and start chatting. Quick prompts, personas and GO Race are available from the workspace.
+
+Full walkthrough: https://rafiultanim.github.io/go/about.html#get-started
+
+## AI model guides
+
+Independent static guides that explain what each model family is good for, its limits and how to use it in GO. Every guide works without JavaScript.
+
+- ChatGPT models in GO - GPT-4o and GPT-4o mini: https://rafiultanim.github.io/go/chatgpt.html
+- Google Gemini in GO - Gemini 2.5 Pro, 2.5 Flash and 2.0 Flash: https://rafiultanim.github.io/go/gemini.html
+- xAI Grok in GO - Grok 2: https://rafiultanim.github.io/go/grok.html
+- Anthropic Claude in GO - Claude Sonnet 4 and Claude 3.5 Haiku: https://rafiultanim.github.io/go/claude.html
+- DeepSeek in GO - DeepSeek V3 and DeepSeek R1: https://rafiultanim.github.io/go/deepseek.html
+- Local AI with GO - Ollama, LM Studio, vLLM and llama.cpp: https://rafiultanim.github.io/go/local-ai.html
+
+## Frequently asked questions
+
+- What is GO by AraSpaceZ? GO is a free, private, browser-based multi-model AI chat workspace developed by Rafiul Tanim at AraSpaceZ.
+- Is GO free? Yes, GO is free and open source under the MIT License. Cloud provider API usage is billed by the provider you choose; local models have no API fee.
+- Does GO connect to ChatGPT, Gemini, Grok or Claude? It connects to underlying models such as GPT-4o, Gemini, Grok 2 and Claude through the provider you configure. It is an independent client, not the official apps.
+- Is GO affiliated with model providers? No. GO is an independent project by Rafiul Tanim and AraSpaceZ and is not affiliated with or endorsed by OpenAI, Google, xAI, Anthropic, DeepSeek, Meta, Alibaba, Mistral or OpenRouter.
+- Where are keys and chats stored? In browser localStorage under keys including araspacz.go.settings.v1, araspacz.go.chats.v1 and araspacz.go.drafts.v1.
+- Can GO run local AI models privately? Yes, when the Local provider is active, chat requests go to the configured local server.
+- Does GO generate images and videos? Yes, image and video modes use OpenRouter media models and require an OpenRouter API key.
+- What is GO Race? One prompt sent to several models in parallel, with side-by-side lanes, an optional judge scorecard and exportable results.
+
+## Important disclaimers
+
+GO is an independent project by Rafiul Tanim and AraSpaceZ. It is not affiliated with, endorsed by or sponsored by OpenAI, Google, xAI, Anthropic, DeepSeek, Meta, Alibaba, Mistral, OpenRouter or any other model provider. ChatGPT, Gemini, Grok, Claude, DeepSeek and other product names are trademarks of their respective owners.

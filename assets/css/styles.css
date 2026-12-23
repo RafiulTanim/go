@@ -1,0 +1,23 @@
+/*
+ * AraSpaceZ · GO - stylesheet entry point
+ * -----------------------------------------------------------------------------
+ * The stylesheet is split into four files, loaded in this order:
+ *
+ *   tokens.css       design tokens, theme variables, base reset, typography
+ *   layout.css       application shell, sidebar, top bar, messages, composer
+ *   components.css   RACE grid, modals, charts, toasts, responsive rules
+ *   landing.css      static About page, AI model guides and 404 page
+ *
+ * about.html, the guide pages and 404.html also load guide.css for document
+ * scrolling and static-page layout. The app shell in index.html stays fixed
+ * to one viewport and never scrolls into the informational pages; those live
+ * on about.html and the guides.
+ *
+ * Design language: sharp corners everywhere, the round GO orbit mark is the
+ * only circle that is kept.
+ */
+
+@import url("tokens.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("landing.css");

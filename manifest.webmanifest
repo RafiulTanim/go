@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "GO by AraSpaceZ - Private Multi-Model AI Chat",
+  "short_name": "GO",
+  "description": "Private multi-model AI chat for ChatGPT (GPT-4o), Gemini, Grok, Claude, DeepSeek and local LLMs. Your keys and chat history stay in your browser.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030304",
+  "theme_color": "#030304",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/img/go.png",
+      "sizes": "1085x1085",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/araspacez.png",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/images/preview.png",
+      "sizes": "1914x1078",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "GO by AraSpaceZ private multi-model AI chat workspace"
+    }
+  ]
+}

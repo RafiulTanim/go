@@ -1,0 +1,56 @@
+{
+  "name": "araspacez-go",
+  "version": "1.0.0",
+  "description": "GO by AraSpaceZ: private AI chat for ChatGPT (GPT-4o), Gemini, Grok, Claude, DeepSeek & local LLMs. Bring your own key; chats stay in your browser.",
+  "keywords": [
+    "araspacez",
+    "araspacez go",
+    "go by araspacez",
+    "go ai chat",
+    "chatgpt",
+    "gpt-4o",
+    "gemini",
+    "google gemini",
+    "grok",
+    "xai grok",
+    "claude",
+    "deepseek",
+    "ai",
+    "ai-chat",
+    "multi-model",
+    "openrouter",
+    "local-llm",
+    "ollama",
+    "lm-studio",
+    "llama-cpp",
+    "privacy",
+    "vanilla-js",
+    "no-build"
+  ],
+  "homepage": "https://rafiultanim.github.io/go/",
+  "bugs": {
+    "url": "https://github.com/araspacez/GO/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/araspacez/GO.git"
+  },
+  "license": "MIT",
+  "author": "Rafiul Tanim <rafiultanimbusiness@gmail.com>",
+  "private": true,
+  "scripts": {
+    "test": "node tools/check.js && node tools/smoke.js",
+    "check": "node tools/check.js",
+    "smoke": "node tools/smoke.js",
+    "serve": "python -m http.server 8000",
+    "start": "python -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "contributors": [
+    "AraSpaceZ"
+  ]
+}
